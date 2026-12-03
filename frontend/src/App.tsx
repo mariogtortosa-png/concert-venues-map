@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import type { Venue } from "./interfaces";
-//import VenueTable from "./components/VenuesTables";
+import VenueTable from "./components/VenuesTables";
 import VenueMap from "./components/VenuesMap";
 import "./App.css";
 import RegisterForm from "./components/RegisterForm";
+import About from "./components/About";
 
 function App() {
   /* USE STATES */
@@ -11,6 +12,7 @@ function App() {
   const [venues, setVenues] = useState<Venue[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [view, setView] = useState<"map" | "tables" | "about">("map");
 
   /* FUNCIÓN PARA CONTROLAR LA BUSQUEDA */
   function handleSearch(e: React.ChangeEvent<HTMLInputElement>) {
@@ -60,20 +62,24 @@ function App() {
             APPLICATION
           </div>
           <div className="nav-links">
-            <a href="#">Home</a>
-            <a href="#">About</a>
-            <a href="#">Tables</a>
+            <button onClick={() => setView("map")}>HOME</button>
+            <button onClick={() => setView("about")}>ABOUT</button>
+            <button onClick={() => setView("tables")}>TABLES</button>
           </div>
           <button className="register-btn" onClick={() => setShowForm(true)}>
             Registrar Sala
           </button>
         </nav>
         <main className="map-wrapper">
-          <VenueMap
-            venues={venues}
-            search={search}
-            onSearchChange={handleSearch}
-          />
+          {view === "map" && (
+            <VenueMap
+              venues={venues}
+              search={search}
+              onSearchChange={handleSearch}
+            />
+          )}
+          {view === "tables" && <VenueTable venues={venues} />}
+          {view === "about" && <About />}
           {showForm && (
             <RegisterForm
               onClose={() => setShowForm(false)}
@@ -82,9 +88,6 @@ function App() {
           )}
         </main>
       </div>
-
-      {/* COMPONENTE PARA PINTAR LOS DATOS EN UNA TABLA */}
-      {/* <VenueTable venues={venues} /> */}
     </>
   );
 }

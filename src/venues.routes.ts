@@ -3,6 +3,7 @@ import { createVenue, deleteVenue, getAllVenues } from "./venues.repository";
 import { getVenueById } from "./venues.repository";
 import { getVenueSearch } from "./venues.repository";
 
+
 export const venuesRouter = Router();
 
 //Función para obtener todas las salas
@@ -40,8 +41,17 @@ venuesRouter.get("/:id", async (req, res) => {
 
 /*CREACIÓN DE SALAS EN LA BBDD*/
 venuesRouter.post("/", async (req, res) => {
-  const { name, street, city, capacity, phone, email, latitude, longitude } =
-    req.body;
+  const {
+    name,
+    street,
+    city,
+    capacity,
+    phone,
+    email,
+    latitude,
+    longitude,
+    country,
+  } = req.body;
   const errors: string[] = [];
 
   /*ARRAY MANUAL DE ERRORES*/
@@ -54,8 +64,15 @@ venuesRouter.post("/", async (req, res) => {
   if (!city || typeof city !== "string") {
     errors.push("La ciudad no puede estar vacía y debe ser un texto");
   }
-  if (!capacity || typeof capacity !== "number" || !Number.isInteger(capacity) || capacity <= 0) {
-    errors.push("El aforo no puede estar vacío y debe ser un número entero mayor de 0");
+  if (
+    !capacity ||
+    typeof capacity !== "number" ||
+    !Number.isInteger(capacity) ||
+    capacity <= 0
+  ) {
+    errors.push(
+      "El aforo no puede estar vacío y debe ser un número entero mayor de 0",
+    );
   }
   if (phone !== undefined && phone !== null && phone !== "") {
     if (typeof phone !== "string") {
@@ -86,6 +103,15 @@ venuesRouter.post("/", async (req, res) => {
     longitude > 180
   ) {
     errors.push("Las coordenadas (longitud) son obligatorias");
+  }
+
+  if (
+    country !== undefined &&
+    country !== null &&
+    country !== "" &&
+    (typeof country !== "string" || !/^[A-Za-z]{2}$/.test(country))
+  ) {
+    errors.push("El país debe ser un código de 2 letras");
   }
 
   if (errors.length > 0) {

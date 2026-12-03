@@ -1,7 +1,12 @@
 :root {
-  --color-primary: #a93737;
-  --color-dark: #233122;
+  --color-primary: #ff5e33;
+  --color-dark: #1a0089;
   --color-light: #f3f3ee;
+  --color-extra: #b7cf4f;
+  --color-success: #137333;
+  --color-error: #b00020;
+
+
 }
 
 *,
@@ -18,6 +23,6 @@ body,
 }
 
 body {
-  font-family: "Josefin Sans", sans-serif; 
-
+  /* font-family: "Josefin Sans", sans-serif; */ 
+  font-family: "Roboto", sans-serif;
 }

@@ -25,6 +25,7 @@ export async function createVenue(data: {
   name: string;
   street: string;
   city: string;
+  country: string;
   capacity: number;
   phone: string | null;
   email: string | null;
@@ -32,7 +33,7 @@ export async function createVenue(data: {
   longitude: number;
 }) {
   const result = await pool.query(
-    "INSERT INTO venues (name, street, city, capacity, phone, email, latitude, longitude) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *;",
+    "INSERT INTO venues (name, street, city, capacity, phone, email, latitude, longitude, country) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *;",
     [
       data.name,
       data.street,
@@ -42,6 +43,7 @@ export async function createVenue(data: {
       data.email ?? null,
       data.latitude,
       data.longitude,
+      data.country,
     ],
   );
   return result.rows[0];
